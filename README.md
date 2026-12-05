@@ -175,7 +175,10 @@ Extensions:
 ## Design Diagrams
 
 ### UML Class Diagram
+### Focus Session UML Diagram
+![Focus Session class diagram](./focus-session.svg)
 
+[View editable PlantUML source](./focus-session.puml)
 
 ### Sequence Diagrams
 
