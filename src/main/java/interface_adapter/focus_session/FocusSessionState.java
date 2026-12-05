@@ -48,4 +48,36 @@ public class FocusSessionState {
     private String drink;
     private String error = "";
 
+    public SessionState getSessionState() {
+        return this.sessionState;
+    }
+
+    public TimerMode getTimerMode() {
+        return this.timerMode;
+    }
+
+    public int getElapsedSeconds() {
+        return this.elapsedSeconds;
+    }
+
+    public int getRemainingSeconds() {
+        return this.remainingSeconds;
+    }
+
+    public long getRemainingPausedSeconds() {
+        return this.remainingPausedSeconds;
+    }
+
+    public SessionEndReason getSessionEndReason() {
+        return this.sessionEndReason;
+    }
+
+    public String getDrink() {
+        return this.drink;
+    }
+
+    public String getError() {
+        return this.error;
+    }
+
 }

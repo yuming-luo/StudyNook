@@ -1,6 +1,7 @@
 package entity.FocusSession;
 
 import java.time.Instant;
+import java.time.Clock;
 import java.time.Duration;
 
 public class FocusSession {
@@ -9,6 +10,7 @@ public class FocusSession {
     private int remainingSeconds; // If timerType == COUNT_UP set remainingSeconds = 0
     private SessionState state;
     private Instant pausedAt;
+    private final Clock clock;
     private TimerMode timerType;
     private SessionEndReason sessionEndReason;
 
@@ -16,6 +18,11 @@ public class FocusSession {
 
     // constructor (same name as class)
     public FocusSession(int duration, TimerMode timerType) {
+        this(duration, timerType, Clock.systemUTC());
+    }
+
+    public FocusSession(int duration, TimerMode timerType, Clock clock) {
+        this.clock = clock;
         if (timerType == TimerMode.COUNT_DOWN && duration <= 0) {
             throw new IllegalArgumentException(
                     "Duration must be positive");
@@ -56,7 +63,7 @@ public class FocusSession {
         }
 
         long secondsPaused =
-                Duration.between(this.pausedAt, Instant.now()).getSeconds();
+                Duration.between(this.pausedAt, clock.instant()).getSeconds();
         return Math.max(0, MAX_PAUSE_SECONDS - secondsPaused);
     }
 
@@ -82,7 +89,7 @@ public class FocusSession {
     public void pause() {
         if (this.state == SessionState.RUNNING) {
             this.state = SessionState.PAUSED;
-            this.pausedAt = Instant.now();
+            this.pausedAt = clock.instant();
         }
     }
 
@@ -116,7 +123,7 @@ public class FocusSession {
     public void checkPauseTimeout() {
         if (this.state == SessionState.PAUSED && this.pausedAt != null) {
             long secondsPaused =
-                    Duration.between(this.pausedAt, Instant.now()).getSeconds();
+                    Duration.between(this.pausedAt, clock.instant()).getSeconds();
 
             if (secondsPaused >= MAX_PAUSE_SECONDS) {
                 this.state = SessionState.ENDED;

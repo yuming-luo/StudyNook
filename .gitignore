@@ -1,0 +1,18 @@
+# Maven generated files
+target/
+
+# IntelliJ build output
+out/
+
+# Compiled Java files
+*.class
+
+# IntelliJ local files
+*.iml
+
+env
+# Local Google OAuth configuration and cached authorizations
+credentials.json
+tokens/
+google-calendar-tokens/
+client_secret*.json

@@ -1,0 +1,118 @@
+/* App Frame */
+.sidebar {
+    -fx-background-color: #A0AF88;
+    -fx-alignment: TOP_CENTER;
+    -fx-spacing: 0;
+    -fx-padding: 0;
+    -fx-pref-width: 105;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-text-fill: white;
+    -fx-font-family: "Krona One";
+    -fx-font-size: 15px;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+    -fx-wrap-text: true;
+    -fx-padding: 15 5 15 5;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-cursor: hand;
+
+    /*-fx-focus-color: transparent;*/
+    /*-fx-faint-focus-color: transparent;*/
+    -fx-pref-width: 105;
+    -fx-pref-height: 84;
+}
+
+.sidebar-button:hover {
+    -fx-border-color: #708668;
+}
+
+.sidebar-button.selected {
+    -fx-background-color: #708668;
+}
+
+/* Authentication */
+.auth-background { -fx-background-color: #F4ECD7; }
+
+.auth-card {
+    -fx-background-color: #7B9565;
+    -fx-background-radius: 16;
+    -fx-padding: 40 40 30 40;
+    -fx-alignment: top-center;
+}
+
+.auth-title {
+    -fx-font-family: "Krona One";
+    -fx-font-size: 28px;
+    -fx-text-fill: white;
+    -fx-padding: 0 0 20 0;
+}
+
+.auth-label {
+    -fx-text-fill: #E4EBB5;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.auth-field {
+    -fx-background-color: #B5CB91;
+    -fx-background-radius: 14;
+    -fx-text-fill: #7a5c5c;
+    -fx-prompt-text-fill: #F2C4C4;
+    -fx-padding: 14 16 14 16;
+    -fx-font-weight: bold;
+}
+
+.auth-button {
+    -fx-background-color: #F5D5D3;
+    -fx-background-radius: 14;
+    -fx-text-fill: white;
+    -fx-font-family: "Krona One";
+    -fx-font-size: 17px;
+    -fx-padding: 10 0 10 0;
+    -fx-cursor: hand;
+}
+.auth-button:hover { -fx-background-color: #EFC3C0; }
+
+.auth-link {
+    -fx-text-fill: #F2C4C4;
+    -fx-border-color: transparent;
+    -fx-underline: false;
+}
+
+.focus-session {
+    -fx-background-color: #faf2de;
+    -fx-background-radius: 20;
+    -fx-padding: 16 28 16 28;
+}
+
+.focus-title {
+    -fx-font-family: "Krona One";
+    -fx-font-size: 20px;
+    -fx-text-fill: #40513b;
+}
+
+.focus-timer {
+    -fx-background-color: #98aa86;
+    -fx-background-radius: 12;
+    -fx-padding: 4 26 4 26;
+    -fx-text-fill: #332b32;
+    -fx-font-family: "Krona One";
+    -fx-font-size: 38px;
+}
+
+.focus-session .button {
+    -fx-background-color: #dce5cc;
+    -fx-background-radius: 9;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+
+.focus-session .focus-primary {
+    -fx-background-color: #f5d5d3;
+    -fx-font-weight: bold;
+}
