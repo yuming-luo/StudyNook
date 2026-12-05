@@ -446,6 +446,20 @@ We created our UI mock-up on Figma: https://www.figma.com/design/YSTlU7VrgzNDMus
 #### Weather Use Case
 ![UML of Weathe Use Case](plantuml/weatheruml.png)
 
+#### Study Goal Use Cases
+
+##### Set/Edit Study Goal
+![Set/Edit Study Goal UML](plantuml/01-set-edit-goal.png)
+
+##### Delete Study Goal
+![Delete Study Goal UML](plantuml/02-delete-goal.png)
+
+##### Study Goal Progress
+![Study Goal Progress UML](plantuml/03-goal-progress.png)
+
+##### Study Streaks and Achievements
+![Study Streaks and Achievements UML](plantuml/04-streaks-achievements.png)
+
 ### Sequence Diagrams
 
 ---
