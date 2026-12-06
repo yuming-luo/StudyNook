@@ -7,7 +7,6 @@ import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -15,7 +14,6 @@ import javafx.scene.layout.VBox;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import java.time.temporal.WeekFields;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -29,8 +27,6 @@ public class StudyHistoryChart extends VBox {
 
     private final ComboBox<String> periodFilter = new ComboBox<>();
     private final ComboBox<String> drinkFilter = new ComboBox<>();
-    private final DatePicker startDate = new DatePicker();
-    private final DatePicker endDate = new DatePicker();
 
     private BarChart<String, Number> chart;
     private Label summaryLabel;
@@ -48,16 +44,10 @@ public class StudyHistoryChart extends VBox {
                 "All", "Coffee", "Tea", "Water");
         drinkFilter.setValue("All");
 
-        // Date filters
-        startDate.setPromptText("Start date");
-        endDate.setPromptText("End date");
-
         HBox filters = new HBox(
                 12,
                 new Label("Group by:"), periodFilter,
-                new Label("Drink:"), drinkFilter,
-                new Label("From:"), startDate,
-                new Label("To:"), endDate
+                new Label("Drink:"), drinkFilter
         );
 
         filters.setAlignment(
@@ -83,8 +73,6 @@ public class StudyHistoryChart extends VBox {
         // Refresh chart when filters change
         periodFilter.setOnAction(event -> updateChart());
         drinkFilter.setOnAction(event -> updateChart());
-        startDate.setOnAction(event -> updateChart());
-        endDate.setOnAction(event -> updateChart());
 
         setPadding(new Insets(12));
         getChildren().addAll(filters, chart, summaryLabel);
@@ -117,17 +105,12 @@ public class StudyHistoryChart extends VBox {
 
     private void updateChart() {
         Map<String, Long> totals = new TreeMap<>();
-        LocalDate from = startDate.getValue();
-        LocalDate to = endDate.getValue();
         String drink = drinkFilter.getValue();
         long totalSeconds = 0;
         int sessionCount = 0;
 
         for (StudyHistoryEntry entry : entries) {
             LocalDate date = entry.getStartTime().toLocalDate();
-            if ((from != null && date.isBefore(from)) || (to != null && date.isAfter(to))) {
-                continue;
-            }
             if (drink != null && !drink.equals("All") && !drink.equals(drinkName(entry))) {
                 continue;
             }
