@@ -465,14 +465,14 @@ We created our UI mock-up on Figma: https://www.figma.com/design/YSTlU7VrgzNDMus
 ![Study Streaks and Achievements UML](plantuml/04-streaks-achievements.png)
 
 ##### View Study History
-![ViewStudyHistory.png](../../Downloads/ViewStudyHistory.png)
+![ViewStudyHistory.png](plantuml/ViewStudyHistory.png)
 
 ### Sequence Diagrams
 ### User signup
-![Signup-Sequence.png](../../Downloads/Signup-Sequence.png)
+![Signup-Sequence.png](plantuml/Signup-Sequence.png)
 
 ### User login
-![Login-Sequence.png](../../Downloads/Login-Sequence.png)
+![Login-Sequence.png](plantuml/Login-Sequence.png)
 
 ---
 
