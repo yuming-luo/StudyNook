@@ -468,7 +468,6 @@ We created our UI mock-up on Figma: https://www.figma.com/design/YSTlU7VrgzNDMus
 ![ViewStudyHistory.png](../../Downloads/ViewStudyHistory.png)
 
 ### Sequence Diagrams
-
 ### User signup
 ![Signup-Sequence.png](../../Downloads/Signup-Sequence.png)
 
